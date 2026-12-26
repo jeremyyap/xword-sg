@@ -9,9 +9,9 @@ export const LOGIN_COOKIE_DOMAIN = window.location.hostname.endsWith(
   ? "jeremyy.dev"
   : undefined;
 
-// Days since the last visit that a site still checks for a login. Auth0's own
-// session settings can end the login sooner.
-export const LOGIN_CHECK_DAYS = 7;
+// Days since the last visit that a site still checks for a login. Auth0's
+// "Idle Session Lifetime" ends logins after 3 days at most on our plan.
+export const LOGIN_CHECK_DAYS = 3;
 
 // Call before the first render. If the player has logged in on another site,
 // the library then checks the shared login as it starts. If that login has
