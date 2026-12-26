@@ -3,7 +3,11 @@ import ReactDOM from "react-dom/client";
 import { Auth0Provider } from "@auth0/auth0-react";
 import Access from "./Access";
 import { AUTH0_AUDIENCE, AUTH0_CLIENT_ID, AUTH0_DOMAIN } from "../config";
-import { LOGIN_COOKIE_DOMAIN, joinSharedLogin } from "../sharedLogin";
+import {
+  LOGIN_CHECK_DAYS,
+  LOGIN_COOKIE_DOMAIN,
+  joinSharedLogin,
+} from "../sharedLogin";
 import "@fontsource-variable/space-grotesk";
 import "../index.css";
 import "./builder.css";
@@ -17,6 +21,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
       domain={AUTH0_DOMAIN}
       clientId={AUTH0_CLIENT_ID}
       cookieDomain={LOGIN_COOKIE_DOMAIN}
+      sessionCheckExpiryDays={LOGIN_CHECK_DAYS}
       authorizationParams={{
         audience: AUTH0_AUDIENCE,
         redirect_uri: `${window.location.origin}/builder/`,
