@@ -36,3 +36,10 @@ In the [Auth0 dashboard](https://manage.auth0.com/):
   for **Cryptic SG**.
 - **Settings > General > Friendly Name:** jeremyy.dev. The login page shows it
   in "Log in to jeremyy.dev to continue to Xword SG."
+- **Settings > Advanced > Session Expiration:** persistent, so that closing the
+  browser doesn't log players out.
+  - Idle Session Lifetime (Persistent): 4320 minutes (3 days), the most our plan
+    allows. Keep it in step with `LOGIN_CHECK_DAYS` in `src/sharedLogin.ts`,
+    here and in cryptic-sg.
+  - Maximum Session Lifetime (Persistent): 43200 minutes (30 days), after which
+    even daily players log in again.
