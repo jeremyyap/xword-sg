@@ -1,5 +1,6 @@
 import {
   MAX_COMMENT,
+  MAX_DIFFICULTY,
   type FeedbackStatus,
   type Solve,
 } from "@jeremyyap/shared/web/feedback";
@@ -9,11 +10,7 @@ import { useState } from "react";
 
 type Props = { date: string; solve: Solve };
 
-const DIFFICULTIES = [
-  ["easy", "Too easy"],
-  ["right", "Just right"],
-  ["hard", "Too hard"],
-] as const;
+const DIFFICULTIES = Array.from({ length: MAX_DIFFICULTY }, (_, i) => i + 1);
 
 const MESSAGES: Record<FeedbackStatus, string> = {
   idle: "",
@@ -42,10 +39,14 @@ export default function Feedback({ date, solve }: Props) {
 
   return (
     <section className="feedback" aria-label="Feedback">
-      <div className="feedback-row" role="group" aria-label="How hard was it?">
+      <div
+        className="feedback-row feedback-scale"
+        role="group"
+        aria-label={`How hard was it? From 1, easy, to ${MAX_DIFFICULTY}, hard`}
+      >
         <span className="feedback-label">How hard was it?</span>
         <div className="feedback-choices">
-          {DIFFICULTIES.map(([value, label]) => (
+          {DIFFICULTIES.map((value) => (
             <button
               key={value}
               type="button"
@@ -54,9 +55,13 @@ export default function Feedback({ date, solve }: Props) {
                 update({ difficulty: difficulty === value ? null : value })
               }
             >
-              {label}
+              {value}
             </button>
           ))}
+        </div>
+        <div className="feedback-ends" aria-hidden="true">
+          <span>Easy</span>
+          <span>Hard</span>
         </div>
       </div>
       <div className="feedback-row" role="group" aria-label="Did you like it?">

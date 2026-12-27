@@ -1,7 +1,5 @@
-import type {
-  Difficulty,
-  FeedbackSummary,
-} from "@jeremyyap/shared/lambda/feedback";
+import type { FeedbackSummary } from "@jeremyyap/shared/lambda/feedback";
+import { MAX_DIFFICULTY } from "@jeremyyap/shared/web/feedback";
 import { IconMessage, IconThumbUp } from "@tabler/icons-react";
 import { useState } from "react";
 import { formatTime } from "../stopwatch";
@@ -11,19 +9,17 @@ type Props = {
   onRemove: (date: string, id: string) => void;
 };
 
-const LABELS: [Difficulty, string][] = [
-  ["easy", "Too easy"],
-  ["right", "Just right"],
-  ["hard", "Too hard"],
-];
+const LEVELS = Array.from({ length: MAX_DIFFICULTY }, (_, i) => i + 1);
 
 export const ResultsKey = () => (
   <p className="results-key">
-    {LABELS.map(([value, label]) => (
-      <span key={value}>
-        <span className={value} /> {label}
+    Difficulty: easy{" "}
+    {LEVELS.map((level) => (
+      <span key={level} className={`level-${level}`}>
+        {level}
       </span>
-    ))}
+    ))}{" "}
+    hard
   </p>
 );
 
@@ -32,30 +28,38 @@ export default function Results({ summary, onRemove }: Props) {
   const { date, difficulty, liked, hints, seconds, comments } = summary;
   const [isOpen, setIsOpen] = useState(false);
   const votes = liked.yes + liked.no;
-  const segments = LABELS.filter(([value]) => difficulty[value] > 0);
+  const levels = LEVELS.map((level) => ({
+    level,
+    players: difficulty.counts[level - 1],
+  })).filter(({ players }) => players > 0);
 
   return (
     <div className="results">
       <div className="results-line">
-        {segments.length > 0 && (
-          <div
-            className="results-bar"
-            role="img"
-            aria-label={segments
-              .map(([value, label]) => `${label}: ${difficulty[value]}`)
-              .join(", ")}
-          >
-            {segments.map(([value, label]) => (
-              <span
-                key={value}
-                className={value}
-                style={{ flexGrow: difficulty[value] }}
-                title={`${label}: ${difficulty[value]}`}
-              >
-                {difficulty[value]}
-              </span>
-            ))}
-          </div>
+        {difficulty.average !== null && (
+          <>
+            <span title="Average difficulty">
+              {difficulty.average.toFixed(1)} / {MAX_DIFFICULTY}
+            </span>
+            <div
+              className="results-bar"
+              role="img"
+              aria-label={levels
+                .map(({ level, players }) => `Rated ${level}: ${players}`)
+                .join(", ")}
+            >
+              {levels.map(({ level, players }) => (
+                <span
+                  key={level}
+                  className={`level-${level}`}
+                  style={{ flexGrow: players }}
+                  title={`Rated ${level}: ${players}`}
+                >
+                  {players}
+                </span>
+              ))}
+            </div>
+          </>
         )}
         {votes > 0 && (
           <span title={`${liked.yes} of ${votes} liked it`}>
@@ -89,7 +93,7 @@ export default function Results({ summary, onRemove }: Props) {
               <span>{comment}</span>{" "}
               <span className="results-solves">
                 {[
-                  LABELS.find(([value]) => value === difficulty)?.[1],
+                  difficulty !== null && `Difficulty ${difficulty}`,
                   seconds !== null && formatTime(seconds),
                   hints && "used hints",
                 ]

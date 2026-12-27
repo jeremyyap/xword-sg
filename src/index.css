@@ -687,6 +687,15 @@ a:focus-visible {
   }
 }
 
+.feedback-ends {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 12px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 14px;
+}
+
 .feedback-comment {
   display: flex;
   gap: var(--line);

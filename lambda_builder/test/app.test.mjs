@@ -552,7 +552,7 @@ test("only editors can see players' feedback", async () => {
       {
         date: "2027-01-09",
         id: "0b5c1a52-7f0e-4c55-9a53-5f7a4a0f1c11",
-        difficulty: "hard",
+        difficulty: 5,
         liked: true,
         comment: "Shiok!",
         hints: true,
