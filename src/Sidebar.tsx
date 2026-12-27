@@ -47,7 +47,12 @@ export default function Sidebar({ isSidebarOpen, handleClose }: Props) {
         <button
           type="button"
           className="plain-button sidebar-item"
-          onClick={() => loginWithRedirect()}
+          onClick={() =>
+            // Come back to this puzzle, not the home page.
+            loginWithRedirect({
+              appState: { returnTo: window.location.pathname },
+            })
+          }
         >
           <span className="sidebar-icon blue">
             <MaskIcon src={loginIcon} size={26} />

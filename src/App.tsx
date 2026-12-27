@@ -305,7 +305,7 @@ export default function App({ ipuzData, setPuzzleDate, preview }: Props) {
   };
 
   const onShare = useCallback(async () => {
-    const url = `${SITE_URL}/?t=${ipuzData.title}`;
+    const url = `${SITE_URL}/${ipuzData.title}`;
     const seconds = stopwatch.getSeconds();
     const text =
       seconds === null
