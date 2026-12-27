@@ -32,9 +32,9 @@ resource "auth0_client" "cryptic_sg" {
   oidc_conformant     = true
   cross_origin_auth   = false
   grant_types         = ["authorization_code", "refresh_token"]
-  callbacks           = ["https://cryptic.jeremyy.dev/editor/", "http://localhost:5174/editor/"]
+  callbacks           = ["https://cryptic.jeremyy.dev", "http://localhost:5174", "https://cryptic.jeremyy.dev/editor/", "http://localhost:5174/editor/"]
   allowed_origins     = ["https://cryptic.jeremyy.dev", "http://localhost:5174"]
-  allowed_logout_urls = ["https://cryptic.jeremyy.dev/editor/", "http://localhost:5174/editor/"]
+  allowed_logout_urls = ["https://cryptic.jeremyy.dev", "http://localhost:5174", "https://cryptic.jeremyy.dev/editor/", "http://localhost:5174/editor/"]
   web_origins         = ["https://cryptic.jeremyy.dev", "http://localhost:5174"]
 
   # The login library only accepts RS256, and Auth0's default is HS256.
