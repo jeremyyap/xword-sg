@@ -586,17 +586,26 @@
   margin: 28px 0 8px;
 }
 
-.easy {
-  background: var(--blue);
-  color: var(--on-blue);
-}
-.right {
-  background: #c9c4b8;
+/* From easy to hard, light to dark. */
+.level-1 {
+  background: #d6e1f3;
   color: #111111;
 }
-.hard {
-  background: var(--red);
-  color: var(--on-red);
+.level-2 {
+  background: #a5bde4;
+  color: #111111;
+}
+.level-3 {
+  background: #6f93d0;
+  color: #111111;
+}
+.level-4 {
+  background: #3f69b3;
+  color: #ffffff;
+}
+.level-5 {
+  background: #1c3f7e;
+  color: #ffffff;
 }
 
 .modal .results-key {
@@ -608,11 +617,11 @@
   font-size: 14px;
   font-weight: 600;
 
-  span span {
+  span {
     display: inline-block;
-    width: 14px;
-    height: 14px;
-    vertical-align: -2px;
+    min-width: 20px;
+    line-height: 20px;
+    text-align: center;
   }
 }
 
