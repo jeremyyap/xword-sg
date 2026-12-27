@@ -249,11 +249,12 @@ resource "aws_cloudfront_origin_access_control" "site" {
   signing_protocol                  = "sigv4"
 }
 
-# Serves /builder/ from builder/index.html (functions/pages.js).
+# Serves puzzle addresses from index.html, and /builder/ from
+# builder/index.html (functions/pages.js).
 resource "aws_cloudfront_function" "pages" {
   name    = "xword-pages"
   runtime = "cloudfront-js-2.0"
-  comment = "Map /builder to its index.html"
+  comment = "Map puzzle addresses and /builder to their index.html"
   publish = true
   code    = file("${path.module}/functions/pages.js")
 }
