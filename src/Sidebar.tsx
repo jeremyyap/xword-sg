@@ -2,6 +2,7 @@ import { IconX } from "@tabler/icons-react";
 import { useAuth0 } from "@auth0/auth0-react";
 import classnames from "classnames";
 import brandGit from "@tabler/icons/outline/brand-git.svg?url";
+import coffee from "@tabler/icons/outline/coffee.svg?url";
 import gamepad from "@tabler/icons/outline/device-gamepad-2.svg?url";
 import loginIcon from "@tabler/icons/outline/login.svg?url";
 import logoutIcon from "@tabler/icons/outline/logout.svg?url";
@@ -94,6 +95,17 @@ export default function Sidebar({ isSidebarOpen, handleClose }: Props) {
           <MaskIcon src={brandGit} size={26} />
         </span>
         <span className="sidebar-label">Source code</span>
+      </a>
+      <a
+        className="sidebar-item"
+        href="https://ko-fi.com/jeremyydev"
+        target="_blank"
+        rel="noreferrer"
+      >
+        <span className="sidebar-icon blue">
+          <MaskIcon src={coffee} size={26} />
+        </span>
+        <span className="sidebar-label">Buy me a kopi</span>
       </a>
       <div className="sidebar-blocks" aria-hidden="true">
         <div />
