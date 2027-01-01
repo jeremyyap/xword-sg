@@ -14,6 +14,10 @@ export default function useKeydownListener(
       if (e.ctrlKey || e.altKey || e.metaKey) {
         return;
       }
+      // Keys pressed in a dialog are for the dialog, not the grid behind it.
+      if (document.querySelector("dialog[open]")) {
+        return;
+      }
 
       if (e.code === "Tab") {
         e.preventDefault();

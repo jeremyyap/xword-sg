@@ -38,7 +38,6 @@ import {
   saveLocal,
   saveLocalTime,
 } from "./localProgress";
-import SolveTimer from "./SolveTimer";
 import { formatTime, Stopwatch } from "./stopwatch";
 import useServerSync from "./useServerSync";
 
@@ -85,8 +84,7 @@ export default function App({ ipuzData, setPuzzleDate, preview }: Props) {
     () => getReferencedClues(crosswordData, selection),
     [crosswordData, selection],
   );
-  const [isCompleteModalDismissed, setIsCompleteModalDismissed] =
-    useState(false);
+  const [isSolveDismissed, setIsSolveDismissed] = useState(false);
   const [isAutoCheckEnabled, setIsAutoCheckEnabled] = useState(false);
   const [isDatepickerOpen, setIsDatepickerOpen] = useState(false);
   const [isInfoOpen, setIsInfoOpen] = useState(false);
@@ -97,8 +95,12 @@ export default function App({ ipuzData, setPuzzleDate, preview }: Props) {
     () => checkGrid(inputGrid, solutionGrid),
     [inputGrid, solutionGrid],
   );
-  // Congratulate only when the solve happens in this session.
-  const isCompleteModalOpen = completed && isDirty && !isCompleteModalDismissed;
+  // Opens by itself only when the solve happens in this session.
+  const isPopupOpen = isInfoOpen || (completed && isDirty && !isSolveDismissed);
+  const closePopup = () => {
+    setIsInfoOpen(false);
+    setIsSolveDismissed(completed);
+  };
 
   const saveTime = useEffectEvent(() => {
     if (!preview) {
@@ -334,11 +336,7 @@ export default function App({ ipuzData, setPuzzleDate, preview }: Props) {
   }, [ipuzData, stopwatch, hintsText]);
 
   const explanation = ipuzData.explanation?.trim();
-  const didYouKnow = explanation && (
-    <p className="did-you-know">
-      <strong>Did you know?</strong> {explanation}
-    </p>
-  );
+  const solveSeconds = stopwatch.getSeconds();
 
   return (
     <>
@@ -386,66 +384,76 @@ export default function App({ ipuzData, setPuzzleDate, preview }: Props) {
           onKeyPress={handleKeyboardPress}
         />
       )}
-      {isCompleteModalOpen && preview && (
-        <Modal onHide={() => setIsCompleteModalDismissed(true)}>
-          <p>Solved! This is a preview, so nothing was saved.</p>
-          {didYouKnow}
-          <p>
-            <button
-              type="button"
-              className="plain-button link-button"
-              onClick={preview.onExit}
-            >
-              Back to the editor
-            </button>
-          </p>
-        </Modal>
-      )}
-      {isCompleteModalOpen && !preview && (
-        <Modal onHide={() => setIsCompleteModalDismissed(true)}>
-          <p>
-            Congratulations!{" "}
-            {stopwatch.getSeconds() !== null && (
-              <>
-                You solved it in <SolveTimer stopwatch={stopwatch} />
-                {hintsText}.{" "}
-              </>
-            )}
-            New puzzles are published at 8AM every day. Until then, try{" "}
-            <a href="https://cryptic.jeremyy.dev">Cryptic SG</a>.
-          </p>
-          {didYouKnow}
-          <Feedback
-            date={title}
-            solve={{ hints: usedHints, seconds: stopwatch.getSeconds() }}
-          />
-          <p>
-            Join the{" "}
-            <a href="https://t.me/xwordsg" target="_blank" rel="noreferrer">
-              Xword SG Telegram channel
-            </a>{" "}
-            to receive notifications.
-          </p>
-          <p>
-            <button
-              type="button"
-              className="plain-button link-button"
-              onClick={onShare}
-            >
-              Share this puzzle
-            </button>
-          </p>
-        </Modal>
-      )}
       {isDatepickerOpen && setPuzzleDate && (
         <Modal onHide={() => setIsDatepickerOpen(false)}>
           <Archive currentDate={title} onSelect={setPuzzleDate} />
         </Modal>
       )}
-      {isInfoOpen && (
-        <Modal onHide={() => setIsInfoOpen(false)}>
-          <h3>{ipuzData.title}</h3>
-          <p>By {ipuzData.author}</p>
+      {isPopupOpen && (
+        <Modal onHide={closePopup}>
+          {completed ? (
+            <>
+              <h3>
+                Solved
+                {solveSeconds !== null && ` in ${formatTime(solveSeconds)}`}
+                {hintsText}!
+              </h3>
+              <p>
+                {title} by {ipuzData.author}
+              </p>
+              {explanation && (
+                <p className="did-you-know">
+                  <strong>Did you know?</strong> {explanation}
+                </p>
+              )}
+              {preview ? (
+                <>
+                  <p>This is a preview, so nothing was saved.</p>
+                  <p>
+                    <button
+                      type="button"
+                      className="plain-button link-button"
+                      onClick={preview.onExit}
+                    >
+                      Back to the editor
+                    </button>
+                  </p>
+                </>
+              ) : (
+                <>
+                  <Feedback
+                    date={title}
+                    solve={{ hints: usedHints, seconds: solveSeconds }}
+                  />
+                  <p>
+                    Daily puzzles at 8AM on{" "}
+                    <a
+                      href="https://t.me/xwordsg"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Telegram
+                    </a>
+                    .
+                  </p>
+                  <p>
+                    <button
+                      type="button"
+                      className="plain-button link-button"
+                      onClick={onShare}
+                    >
+                      Share this puzzle
+                    </button>
+                  </p>
+                </>
+              )}
+            </>
+          ) : (
+            <>
+              <h3>{title}</h3>
+              <p>By {ipuzData.author}</p>
+            </>
+          )}
         </Modal>
       )}
     </>
