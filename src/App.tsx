@@ -402,7 +402,8 @@ export default function App({ ipuzData, setPuzzleDate, preview }: Props) {
                 {hintsText}.{" "}
               </>
             )}
-            New puzzles are published at 8AM every day.
+            New puzzles are published at 8AM every day. Until then, try{" "}
+            <a href="https://cryptic.jeremyy.dev">Cryptic SG</a>.
           </p>
           {didYouKnow}
           <Feedback
