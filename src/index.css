@@ -571,11 +571,15 @@ a:focus-visible {
 
 /* Dialogs: a framed panel with a strip of red, yellow and blue on top. */
 .modal {
-  top: 96px;
+  --top: min(96px, 12dvh);
+  top: var(--top);
   bottom: auto;
   width: min(90vw, 520px);
+  max-height: calc(100dvh - var(--top) - 24px - env(safe-area-inset-bottom));
   margin: 0 auto;
-  padding: 72px 32px 32px;
+  /* Clears the strip, so that the content scrolls below it. */
+  padding: calc(40px + var(--line)) 0 0;
+  overflow: hidden;
   border: var(--line) solid var(--rule);
   border-radius: 0;
   color: inherit;
@@ -594,8 +598,9 @@ a:focus-visible {
     var(--paper);
   text-align: center;
 
-  &:focus {
-    outline: none;
+  &[open] {
+    display: flex;
+    flex-direction: column;
   }
 
   &::backdrop {
@@ -612,6 +617,17 @@ a:focus-visible {
     background: var(--yellow);
     color: var(--on-yellow);
     overflow-wrap: break-word;
+  }
+}
+
+.modal-body {
+  min-height: 0;
+  padding: calc(32px - var(--line)) 32px 32px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  &:focus {
+    outline: none;
   }
 }
 
