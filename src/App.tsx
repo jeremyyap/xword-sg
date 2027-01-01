@@ -369,12 +369,12 @@ export default function App({ ipuzData, setPuzzleDate, preview }: Props) {
           references={references}
         />
       </main>
-      {!preview && <DailySwitch current="xword" />}
+      {completed && !preview && <DailySwitch current="xword" />}
       <p className="sync-status" aria-live="polite">
         {syncStatus === "syncing" && "Syncing..."}
         {syncStatus === "login-required" && "Log in again to sync"}
       </p>
-      {hasTouchScreen && (
+      {hasTouchScreen && !completed && (
         <Keyboard
           layout={{
             default: [
