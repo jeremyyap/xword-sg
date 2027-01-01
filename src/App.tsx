@@ -1,3 +1,5 @@
+import { DailySwitch } from "@jeremyyap/shared/web/DailySwitch";
+import { markSolvedToday } from "@jeremyyap/shared/web/solvedToday";
 import ClueLists from "./ClueLists";
 import CrosswordGrid from "./CrosswordGrid";
 import { getReferencedClues } from "./clueReferences";
@@ -156,6 +158,12 @@ export default function App({ ipuzData, setPuzzleDate, preview }: Props) {
     preview,
     stopwatch,
   ]);
+
+  useEffect(() => {
+    if (completed && !preview) {
+      markSolvedToday("xword", title);
+    }
+  }, [completed, preview, title]);
 
   // A newer copy from the server replaces the local one.
   const replaceProgress = useCallback(
@@ -361,6 +369,7 @@ export default function App({ ipuzData, setPuzzleDate, preview }: Props) {
           references={references}
         />
       </main>
+      {!preview && <DailySwitch current="xword" />}
       <p className="sync-status" aria-live="polite">
         {syncStatus === "syncing" && "Syncing..."}
         {syncStatus === "login-required" && "Log in again to sync"}
