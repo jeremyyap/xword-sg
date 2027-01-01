@@ -22,8 +22,7 @@ import {
 } from "./gridUtils";
 import useCrosswordData from "./useCrosswordData";
 import useKeydownListener from "./useKeydownListener";
-import Keyboard from "react-simple-keyboard";
-import "react-simple-keyboard/build/css/index.css";
+import TouchKeyboard from "./TouchKeyboard";
 import useMediaQuery from "./useMediaQuery";
 import Modal from "./Modal";
 import Feedback from "./Feedback";
@@ -373,16 +372,7 @@ export default function App({ ipuzData, setPuzzleDate, preview }: Props) {
         {syncStatus === "login-required" && "Log in again to sync"}
       </p>
       {hasTouchScreen && !completed && (
-        <Keyboard
-          layout={{
-            default: [
-              "Q W E R T Y U I O P",
-              "A S D F G H J K L",
-              "Z X C V B N M {bksp}",
-            ],
-          }}
-          onKeyPress={handleKeyboardPress}
-        />
+        <TouchKeyboard onKeyPress={handleKeyboardPress} />
       )}
       {isDatepickerOpen && setPuzzleDate && (
         <Modal onHide={() => setIsDatepickerOpen(false)}>
