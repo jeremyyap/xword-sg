@@ -6,19 +6,21 @@ type Props = {
 };
 
 // A native modal dialog: it traps focus and closes on Esc, but not on a tap
-// outside it.
+// outside it. Long content scrolls under the coloured strip and close button.
 export default function Modal({ children, onHide }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const body = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     dialog.current?.showModal();
-    // Focus the dialog rather than its first button, which would otherwise
-    // show a focus ring on the close button every time.
-    dialog.current?.focus();
+    // Focus the content rather than the first button, which would otherwise
+    // show a focus ring on the close button every time. It also lets the
+    // arrow keys scroll it.
+    body.current?.focus();
   }, []);
 
   return (
-    <dialog ref={dialog} className="modal" tabIndex={-1} onClose={onHide}>
+    <dialog ref={dialog} className="modal" onClose={onHide}>
       <button
         type="button"
         className="plain-button close-button"
@@ -27,7 +29,9 @@ export default function Modal({ children, onHide }: Props) {
       >
         &times;
       </button>
-      {children}
+      <div ref={body} className="modal-body" tabIndex={-1}>
+        {children}
+      </div>
     </dialog>
   );
 }
