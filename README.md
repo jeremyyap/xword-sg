@@ -214,4 +214,3 @@ Two things the player adds to plain ipuz:
   those answers in the grid. Short forms such as "6A" stay plain text.
 - **Did you know?** `explanation`, up to 300 characters of plain text, shows
   after solving.
-
