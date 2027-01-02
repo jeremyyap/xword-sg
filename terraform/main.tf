@@ -260,7 +260,7 @@ resource "aws_cloudfront_function" "pages" {
 }
 
 # The other daily game may load this site before the player opens it
-# (src/preloadOtherGame.ts there).
+# (DailySwitch in @jeremyyap/shared).
 resource "aws_cloudfront_response_headers_policy" "preload" {
   name    = "xword-preload"
   comment = "Let the other daily game load this site ahead"

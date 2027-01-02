@@ -10,6 +10,7 @@ import {
 } from "./sharedLogin";
 import { whenOpened } from "./whenOpened";
 import "@fontsource-variable/space-grotesk";
+import "@jeremyyap/shared/web/DailySwitch.css";
 import "./index.css";
 
 joinSharedLogin(AUTH0_CLIENT_ID);
