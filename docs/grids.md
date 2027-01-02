@@ -45,6 +45,29 @@ choose the file) to write the clues, or in any app that reads ipuz.
 
 `node scripts/grid.ts --help` lists every option.
 
+## Block patterns that fill well
+
+Paste one of these into `fill`, with your theme words in place. "Threes" is
+how many three-letter answers it has: fewer usually makes a livelier grid.
+
+| Size | Pattern                                                                                     | Threes | Good for                                  |
+| ---- | ------------------------------------------------------------------------------------------- | ------ | ----------------------------------------- |
+| 5×5  | `#..../...../...../...../....#`                                                             | 0      | Any five-letter word                      |
+| 5×5  | `....#/...../...../...../#....`                                                             | 0      | The same, mirrored                        |
+| 5×5  | `...../...../...../...../....#`                                                             | 0      | A theme word down the first column        |
+| 5×5  | `...##/...../...../...../##...`                                                             | 2      | A three-letter theme word                 |
+| 6×6  | `...###/....##/....../....../##..../###...`                                                 | 2      | Two six-letter words, one above the other |
+| 7×7  | `###..../##...../#....../......./......#/.....##/....###`                                   | 0      | Six- and seven-letter words               |
+| 7×7  | `....###/....###/.....##/......./##...../###..../###....`                                   | 0      | A seven-letter word in the middle         |
+| 7×7  | `####.../###..../##...../......./.....##/....###/...####`                                   | 2      | A seven-letter word in the middle         |
+| 7×7  | `....###/.....##/......#/...#.../#....../##...../###....`                                   | 4      | Two six-letter words                      |
+| 9×9  | `####....#/###.....#/##......./.....#.../....#..../...#...../.......##/#.....###/#....####` | 4      | Seven-letter words                        |
+| 9×9  | `####....#/###.....#/###....../.....#.../....#..../...#...../......###/#.....###/#....####` | 4      | Six-letter words                          |
+
+All have 180° symmetry except the third, which is symmetric about its
+diagonal. In a 9×9, three theme words usually fill cleanly; a fourth tends to
+force weak answers around it.
+
 ## 3. With an AI assistant
 
 The solver is good at the part language models are bad at (making every
