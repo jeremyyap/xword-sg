@@ -4,6 +4,7 @@ import ClueLists from "./ClueLists";
 import CrosswordGrid from "./CrosswordGrid";
 import { getReferencedClues } from "./clueReferences";
 import { SITE_URL } from "./config";
+import { preloadOtherGame } from "./preloadOtherGame";
 import {
   useState,
   useCallback,
@@ -163,6 +164,7 @@ export default function App({ ipuzData, setPuzzleDate, preview }: Props) {
   useEffect(() => {
     if (completed && !preview) {
       markSolvedToday("xword", title);
+      void preloadOtherGame();
     }
   }, [completed, preview, title]);
 

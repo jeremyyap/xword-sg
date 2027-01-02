@@ -107,8 +107,14 @@ body {
   min-width: 320px;
 }
 
-#root {
+#root,
+#loading {
   padding: 8px 0 16px;
+}
+
+/* The loading screen in index.html, until it's removed. */
+#loading + #root {
+  display: none;
 }
 
 a {

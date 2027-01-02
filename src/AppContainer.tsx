@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import { useAuth0 } from "@auth0/auth0-react";
 import type { IpuzData } from "./CrosswordData";
 import App from "./App";
@@ -76,6 +76,14 @@ function PuzzleLoader() {
       });
     return () => controller.abort();
   }, [date]);
+
+  // The loading screen in index.html makes way for the first puzzle.
+  const hasLoaded = loaded !== null;
+  useLayoutEffect(() => {
+    if (hasLoaded) {
+      document.getElementById("loading")?.remove();
+    }
+  }, [hasLoaded]);
 
   if (loaded === null) {
     return <div />;
