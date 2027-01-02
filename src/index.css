@@ -567,88 +567,18 @@ a:focus-visible {
   }
 }
 
-/* Links between the daily games, once the puzzle is solved: below the board
-   or, on touch screens, in place of the keyboard. It's the same pill as on
-   Cryptic SG (.daily-switch in its src/cryptic.css), in the same place on
-   phones, so that it stays put when switching. */
-.daily-switch {
-  --link: #1f4e9c;
-  --shade: rgb(17 17 17 / 0.12);
-
-  display: flex;
-  width: fit-content;
-  height: 34px;
-  margin: 12px auto 0;
-  border-radius: 17px;
-  background: var(--paper);
-  box-shadow: 0 2px 0 var(--shade);
-  font-size: 14px;
-
-  @media (prefers-color-scheme: dark) {
-    --link: #92b4ec;
-    --shade: rgb(0 0 0 / 0.5);
-  }
-
-  a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 4px;
-    width: 92px;
-    color: var(--link);
-    font-weight: 600;
-    text-decoration: none;
-
-    &[aria-current] {
-      color: inherit;
-      font-weight: 700;
-    }
-    /* A dot between the two. */
-    &:first-child {
-      position: relative;
-
-      &::after {
-        content: "";
-        position: absolute;
-        right: -2px;
-        width: 4px;
-        height: 4px;
-        border-radius: 50%;
-        background: var(--red);
-      }
-    }
-  }
-  svg {
-    width: 14px;
-    height: 14px;
-    fill: none;
-    stroke: var(--link);
-    stroke-width: 2.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  @media (min-width: 900px) and (prefers-color-scheme: light) {
-    height: 38px;
-    border: 2px solid var(--ink);
-    border-radius: 19px;
-    box-shadow: none;
-  }
-  @media (pointer: coarse) {
-    position: fixed;
-    right: 0;
-    bottom: calc(7px + env(safe-area-inset-bottom));
-    left: 0;
-    margin: 0 auto;
-  }
-}
-
 .sync-status {
   min-height: 1.5em;
   margin: 8px auto 0;
   color: var(--muted);
   font-size: 14px;
   text-align: center;
+}
+/* Below the links between games, which are just under the board. */
+@media not (pointer: coarse) {
+  .daily-switch + .sync-status {
+    margin-top: 58px;
+  }
 }
 
 /* Dialogs: a framed panel with a strip of red, yellow and blue on top. */

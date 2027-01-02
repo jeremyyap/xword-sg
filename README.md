@@ -57,7 +57,7 @@ Everything is in `terraform/`, on AWS in ap-southeast-1:
 The page has its styles and a loading screen in it (`index.html`,
 `vite.config.ts`), so it's never blank. Solving a puzzle also loads
 [Cryptic SG](https://github.com/jeremyyap/cryptic-sg) in the background
-(`src/preloadOtherGame.ts`), ready for the link to it, and Cryptic SG does the
+(`DailySwitch` in the shared code), ready for the link to it, and Cryptic SG does the
 same for this site.
 
 DNS for xword.jeremyy.dev is in Cloudflare, managed from the
