@@ -74,6 +74,11 @@ Pushing to `main` deploys through GitHub Actions
    re-plans, checks the plan still matches the reviewed one, applies it and
    refreshes CloudFront. It is skipped when there is nothing to change.
 
+Runs on `main` go one at a time, so one waiting for approval holds up the
+next. After several merges, cancel the older waiting run and approve the
+newest: it deploys everything. If the live site is ever wrong, run the
+workflow by hand on `main` to put it back.
+
 The workflow signs in to AWS with GitHub's OIDC tokens and the roles in
 `terraform/github.tf`, so no AWS keys are stored in GitHub. It needs these
 repository settings:
@@ -200,3 +205,13 @@ builds leave that out.
 
 Upload each puzzle, in [ipuz](https://www.ipuz.org) format, to the queue
 bucket as `crosswords/YYYY-MM-DD.json`. It goes live at 8am on that date.
+The title is the date, and `author` is the credit players see. The builder's
+Save does this for you.
+
+Two things the player adds to plain ipuz:
+
+- **Clue references:** "6-Across" or "4- and 6-Down" in a clue highlights
+  those answers in the grid. Short forms such as "6A" stay plain text.
+- **Did you know?** `explanation`, up to 300 characters of plain text, shows
+  after solving.
+
