@@ -259,6 +259,36 @@ resource "aws_cloudfront_function" "pages" {
   code    = file("${path.module}/functions/pages.js")
 }
 
+# The other daily game may load this site before the player opens it
+# (src/preloadOtherGame.ts there).
+resource "aws_cloudfront_response_headers_policy" "preload" {
+  name    = "xword-preload"
+  comment = "Let the other daily game load this site ahead"
+
+  custom_headers_config {
+    items {
+      header   = "Supports-Loading-Mode"
+      value    = "credentialed-prerender"
+      override = true
+    }
+  }
+
+  cors_config {
+    access_control_allow_credentials = false
+    origin_override                  = true
+
+    access_control_allow_headers {
+      items = ["*"]
+    }
+    access_control_allow_methods {
+      items = ["GET", "HEAD"]
+    }
+    access_control_allow_origins {
+      items = ["https://cryptic.jeremyy.dev"]
+    }
+  }
+}
+
 # One distribution for the site (it used to be two: www and apex).
 resource "aws_cloudfront_distribution" "site" {
   origin {
@@ -320,6 +350,8 @@ resource "aws_cloudfront_distribution" "site" {
     allowed_methods        = ["GET", "HEAD", "OPTIONS"]
     viewer_protocol_policy = "redirect-to-https"
     target_origin_id       = "site"
+
+    response_headers_policy_id = aws_cloudfront_response_headers_policy.preload.id
 
     function_association {
       event_type   = "viewer-request"
